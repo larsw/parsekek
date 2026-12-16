@@ -265,6 +265,22 @@ fun <T : Any, A> chainl1(operand: GenericParser<T, A>, operator: GenericParser<T
     }
 
 /**
+ * Parses one or more [operand]s separated by [operator]s and combines them right to left, so
+ * `2 ** 3 ** 2` becomes `2 ** (3 ** 2)`. The mirror of [chainl1]. An operator that is not
+ * followed by an operand fails the whole parser, as in [chainl1].
+ *
+ * @param operand Parser for the operands
+ * @param operator Parser that produces the function combining two operands
+ * @return Parser that produces the combined value
+ */
+fun <T : Any, A> chainr1(operand: GenericParser<T, A>, operator: GenericParser<T, (A, A) -> A>): GenericParser<T, A> {
+    val self: GenericParser<T, A> = lazyParser { chainr1(operand, operator) }
+    return operand.flatMap { first ->
+        (operator then self).optional().map { rest -> if (rest == null) first else rest.first(first, rest.second) }
+    }
+}
+
+/**
  * Creates a parser that always succeeds with the given value.
  *
  * @param a The value to return

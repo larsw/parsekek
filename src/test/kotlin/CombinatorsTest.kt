@@ -306,6 +306,16 @@ class CombinatorsTest : FunSpec({
         runParser(parser, "7-").shouldBeLeft().expected shouldBe setOf("unsigned integer")
     }
 
+    test("chainr1 combines operands right to left") {
+        val pow: Parser<(Int, Int) -> Int> = char('^').map { { a: Int, b: Int -> Math.pow(a.toDouble(), b.toDouble()).toInt() } }
+        val minus: Parser<(Int, Int) -> Int> = char('-').map { { a: Int, b: Int -> a - b } }
+
+        runParser(chainr1(unsignedInt, pow), "2^3^2") shouldBeRight 512
+        runParser(chainr1(unsignedInt, minus), "10-3-2") shouldBeRight 9
+        runParser(chainr1(unsignedInt, pow), "7") shouldBeRight 7
+        runParser(chainr1(unsignedInt, pow), "7^").shouldBeLeft().expected shouldBe setOf("unsigned integer")
+    }
+
     test("parser builder sequences steps and returns the block's result") {
         val assignment = parser {
             val name = identifier.lexeme().bind()

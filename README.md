@@ -177,6 +177,7 @@ tokens.forEach { token ->
         is Token.Identifier -> println("Identifier '${token.name}' at ${token.span}")
         is Token.Number -> println("Number ${token.value} at ${token.span}")
         is Token.Symbol -> println("Symbol '${token.text}' at ${token.span}")
+        else -> println(token)
     }
 }
 // Keyword 'if' at Span(start=0, end=2)
@@ -187,6 +188,21 @@ tokens.forEach { token ->
 ```
 
 Spans cover the token text without surrounding whitespace. Keywords only match whole words, so "iffy" is an identifier. Number tokens are unsigned and exact (`BigDecimal`), so "x-1" is `x`, `-`, `1`.
+
+### Configurable tokenizer
+
+`tokenize(TokenizerConfig(...))` covers languages like ASP, Prolog and Datalog: variables by first-letter case (`TokenizerConfig.variablesByCase`), string literals with escapes, `#directive` tokens, longest-match symbols (`:-`, `..`, `**`), integer-only numbers, line and block comments (skipped or kept), custom token rules, and line/column on every token (`token.position`). Parse the tokens with `Tokens.variable`, `Tokens.integer`, `Tokens.string`, `Tokens.directive("#show")` and the usual combinators.
+
+### Right-associative operators and error recovery
+
+`chainr1(operand, operator)` is the right-associative counterpart of `chainl1` (`2 ** 3 ** 2` is `2 ** 9`).
+
+`parser.recoverWith(sync)` skips to a synchronisation point after a failure and records the error instead of stopping; `runParserRecovering` returns the parsed values and every collected `ParseError`:
+
+```kotlin
+val statement = (unsignedInt skipR char('.')).recoverWith(char('.'))
+val (values, errors) = runParserRecovering(statement.many(), "1. x. 3. y. 5.")
+```
 
 ### Parsing tokens
 

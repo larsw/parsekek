@@ -19,9 +19,9 @@ fun <A> Parser<A>.lexeme(ws: Parser<*> = spaces): Parser<A> = this skipR ws
  */
 fun <A> Parser<A>.trimLeft(ws: Parser<*> = spaces): Parser<A> = ws skipL this
 
-private fun isIdentifierStart(c: Char): Boolean = c.isLetter() || c == '_'
+internal fun isIdentifierStart(c: Char): Boolean = c.isLetter() || c == '_'
 
-private fun isIdentifierPart(c: Char): Boolean = c.isLetter() || c in '0'..'9' || c == '_'
+internal fun isIdentifierPart(c: Char): Boolean = c.isLetter() || c in '0'..'9' || c == '_'
 
 /** Parser that matches a valid identifier (letter/underscore followed by letters/digits/underscores) */
 val identifier: Parser<String> = Parser { inp ->

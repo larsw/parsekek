@@ -178,6 +178,7 @@ class ReadmeExamplesTest : FunSpec({
                 is Token.Identifier -> "Identifier '${token.name}' at ${token.span}"
                 is Token.Number -> "Number ${token.value} at ${token.span}"
                 is Token.Symbol -> "Symbol '${token.text}' at ${token.span}"
+                else -> "Other $token"
             }
         }
         printed.take(4) shouldBe listOf(

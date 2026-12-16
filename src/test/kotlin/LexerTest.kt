@@ -87,6 +87,7 @@ class LexerTest : FunSpec({
                 is Token.Number -> it.value.toPlainString()
                 is Token.Symbol -> it.text
                 is Token.Keyword -> it.text
+                else -> error("unexpected token $it")
             }
         } shouldBe listOf("x", "-", "1", "+", "-", "2")
     }

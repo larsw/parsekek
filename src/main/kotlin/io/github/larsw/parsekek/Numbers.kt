@@ -68,7 +68,7 @@ private fun <N : Any> number(name: String, signed: Boolean, decimal: Boolean, co
     }
 
 /** Returns the end index of the numeric literal starting at [start], or null if there is none. */
-private fun scanNumber(chars: CharSource, start: Int, signed: Boolean, decimal: Boolean): Int? {
+internal fun scanNumber(chars: CharSource, start: Int, signed: Boolean, decimal: Boolean): Int? {
     fun isAt(i: Int, c: Char) = chars.has(i) && chars.charAt(i) == c
     fun isDigit(i: Int) = chars.has(i) && chars.charAt(i) in '0'..'9'
     fun skipDigits(from: Int): Int {
